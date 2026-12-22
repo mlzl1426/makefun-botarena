@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>BOTARENA — sealed-bid duels, seed replay + log hash, round-robin league, version diff</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Verdana,Geneva,sans-serif;background:#0d1220;color:#eef2ff}
+header{display:flex;align-items:center;gap:18px;padding:12px 22px;background:#141b31;border-bottom:4px solid #ffb020}
+h1{font-size:34px;margin:0;letter-spacing:1px}h1 span{color:#ffb020}
+nav{display:flex;gap:8px;margin-left:auto}button,select,input{font:inherit}
+nav button,.ctl button{background:#232e4f;color:#eef2ff;border:2px solid #3d4c7d;border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:bold}
+nav button.on{background:#ffb020;color:#141b31;border-color:#ffb020}
+main{padding:14px 22px}.screen{display:none}.screen.on{display:block}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;font-size:17px}
+select,input{background:#fff;color:#111;border-radius:8px;padding:8px;border:2px solid #ffb020;font-weight:bold}
+.seedbar{display:flex;gap:26px;align-items:center;background:#1a2340;border:2px dashed #ffb020;border-radius:12px;padding:8px 16px;margin-bottom:12px}
+.seedbar b{font-size:30px;color:#ffd166;font-family:Consolas,monospace}
+.seedbar .lab{font-size:14px;text-transform:uppercase;letter-spacing:2px;color:#9fb0dd}
+.score{display:grid;grid-template-columns:1fr 340px 1fr;gap:14px}
+.card{background:#18213c;border:2px solid #33436f;border-radius:16px;padding:14px 18px}
+.card.win{border-color:#2ee6a8;box-shadow:0 0 0 3px #2ee6a855}
+.name{font-size:26px;font-weight:bold}.tag{color:#9fb0dd;font-size:15px}
+.big{font-size:76px;font-weight:bold;line-height:1}.bid{font-size:44px;font-weight:bold;color:#ffd166}
+.capbar{height:22px;background:#0d1220;border-radius:8px;overflow:hidden;margin:6px 0}
+.capfill{height:100%;background:linear-gradient(90deg,#2ee6a8,#ffb020)}
+.order{text-align:center}.order .big{color:#ffb020}
+.banner{margin:12px 0;padding:12px 16px;border-radius:12px;background:#123528;border:2px solid #2ee6a8;font-size:24px;font-weight:bold;text-align:center}
+.strip{display:flex;gap:4px;margin:8px 0}.chip{flex:1;height:34px;border-radius:6px;background:#232e4f;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:bold}
+.chip.a{background:#ffb020;color:#111}.chip.b{background:#38bdf8;color:#111}.chip.none{background:#3a3f52;color:#aab}
+.chip.cur{outline:3px solid #fff}
+table{width:100%;border-collapse:collapse;font-size:21px}th,td{padding:11px 12px;text-align:left;border-bottom:2px solid #2b3860}
+th{color:#ffd166;text-transform:uppercase;font-size:16px;letter-spacing:1px}
+.medal{font-size:28px}.grid2{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}
+pre{background:#0a0e1a;border:2px solid #33436f;border-radius:12px;padding:14px;font-size:16px;line-height:1.45;overflow:auto}
+textarea{width:100%;height:150px;background:#0a0e1a;color:#b7f7d4;border:2px solid #33436f;border-radius:10px;font-family:Consolas,monospace;font-size:13px}
+.small{color:#9fb0dd;font-size:15px}.diff{color:#2ee6a8;font-weight:bold}.neg{color:#ff7b7b;font-weight:bold}
+h2{margin:4px 0 10px;font-size:28px}h2 span{color:#ffb020}
+.reason{font-size:30px;background:#2a1e05;border:2px solid #ffb020;border-radius:12px;padding:14px;text-align:center;font-weight:bold}
+</style></head><body>
+<header><h1>BOT<span>ARENA</span></h1><div class="small">sealed-bid duels · 30 orders ×2 legs, seats swapped · Seat A wins equal bids</div>
+<nav id="nav"></nav></header>
+<main id="app"></main>
+<script type="module" src="src/app.js"></script>
+</body></html>
